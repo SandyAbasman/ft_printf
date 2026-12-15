@@ -41,7 +41,7 @@ cd ft_printf
 make
 ```
 
-`make` does not finish with the current sources. `main` in `ft_printf.c` declares `int d = 100` and never uses it, so `-Werror` stops the build (`-Wunused-variable`). `ft_printer.c` compiles with the same flags.
+`make`, `make re`, and `make fclean` finish with those flags and no warnings. `libftprintf.a` holds `ft_printf`, `ft_checker`, and the printers. It does not define `main`.
 
 When both objects exist, the archive step is:
 
@@ -63,6 +63,12 @@ int main(void)
 }
 ```
 
+From `ft_printf/`, after `make`:
+
+```sh
+cc -Wall -Wextra -Werror -I. example.c libftprintf.a -o example
+```
+
 That call writes
 
 ```
@@ -70,10 +76,6 @@ Hello Ada, score: 42%
 ```
 
 and returns `22`.
-
-`ft_printf.c` already defines `main`, and the Makefile archives that file into `libftprintf.a`. Linking the library with another `main` fails (`multiple definition of 'main'`) until the copy in `ft_printf.c` is removed.
-
-The `main` in the repository calls `ft_printf("%%", NULL)` and then `printf("%%", NULL)`. Each call writes one `%`, so the program prints `%%` with no newline. That `main` includes `<stdio.h>` for `printf`. `ft_printf` itself uses `unistd.h` and `stdarg.h` only.
 
 ## Layout
 
@@ -83,7 +85,7 @@ The `main` in the repository calls `ft_printf("%%", NULL)` and then `printf("%%"
 └── ft_printf
     ├── Makefile
     ├── ft_printf.h     prototypes
-    ├── ft_printf.c     ft_printf, ft_checker, and main
+    ├── ft_printf.c     ft_printf and ft_checker
     └── ft_printer.c    print_char, print_str, print_number,
                         print_unb, print_hex, print_address
 ```
