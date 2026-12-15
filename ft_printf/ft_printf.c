@@ -62,16 +62,3 @@ int ft_printf(const char *s, ...)
     va_end(ptr);
     return (len);
 }
-
-#include <stdio.h>
-
-int main ()
-{
-    int d = 100;
-
-    ft_printf("%%", NULL);
-    printf("%%", NULL);
-
-
-    return (0);
-}
